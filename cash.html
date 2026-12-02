@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Cash | COFINTZ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="p">
+        <div class="h">
+            <span class="lg">COFINTZ</span>
+            <nav class="nv">
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="order.html">ORDER <span id="nav-count"></span></a>
+            </nav>
+        </div>
+
+        <section class="b" style="display: flex; align-items: center; justify-content: center;">
+            <div class="lp" style="text-align: center;">
+                <h2 class="hd" style="font-size: 26px; color: #2A0E0E; margin-bottom: 12px; border-bottom: 1.5px solid #8a5a4a; padding-bottom: 12px; font-family: 'Coda', Georgia, serif;">PEMBAYARAN CASH</h2>
+                
+                <p id="order-meta" style="font-size: 14px; color: #5a3533; margin-bottom: 12px; font-weight: 600;">
+                    No. pesanan #CF-0001 · Dine in · Meja 5
+                </p>
+
+                <p style="font-size: 14px; color: #4a3533; margin-bottom: 4px;">Total pembayaran:</p>
+                <p id="cash-total" style="font-size: 26px; font-family: 'Coda', Georgia, serif; font-weight: 700; color: #2A0E0E; margin-bottom: 18px;">
+                    Rp 214.200
+                </p>
+
+                <div style="background: #B9AEAE; padding: 14px 16px; border-radius: 16px; margin-bottom: 22px; color: #2A0E0E; font-size: 14px; line-height: 1.5;">
+                    Silakan lakukan pembayaran tunai langsung ke kasir.<br>
+                    <strong>Apakah kamu sudah melakukan pembayaran?</strong>
+                </div>
+
+                <button class="btn action-wide" id="cash-yes" type="button" style="margin-bottom: 10px; background: #4d3835; color: #F5ECEA;">Ya, Sudah Bayar</button>
+                <button class="btn bo action-wide" id="cash-no" type="button" style="border: 1px solid #8a5a4a; color: #2A0E0E; background: #B9AEAE;">Belum</button>
+            </div>
+        </section>
+
+        <div class="f">
+            <div class="footer-grid">
+                <div>
+                    <b style="font:700 22px Georgia,serif">COFINTZ—</b><br>
+                    Teman akrab para pejuang<br>
+                    submit di jam 23.59.
+                </div>
+                <div>
+                    Jam Operasional:<br>
+                    Senin – Jumat: 08.00 – 23.00 WIB<br>
+                    Sabtu – Minggu: 10.00 – 02.00 WIB
+                </div>
+                <div>
+                    Lokasi: Jl. Ngopi Bareng No. 23, Jakarta<br>
+                    Instagram: @cofintz.official<br>
+                    WhatsApp: 0812-3456-7890
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:16px">© 2026 COFINTZ. All rights reserved.</div>
+        </div>
+    </main>
+
+    <script src="products.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedOrder = JSON.parse(sessionStorage.getItem('cofintzOrder'));
+            if (savedOrder && savedOrder.total) {
+                document.getElementById('cash-total').textContent = 'Rp ' + savedOrder.total.toLocaleString('id-ID');
+            }
+
+            document.getElementById('cash-yes').addEventListener('click', function() {
+                window.location.href = 'berhasil.html';
+            });
+
+            document.getElementById('cash-no').addEventListener('click', function() {
+                window.location.href = 'order.html';
+            });
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

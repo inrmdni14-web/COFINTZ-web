@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembayaran Gagal | COFINTZ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="p">
+        <div class="h">
+            <span class="lg">COFINTZ</span>
+            <nav class="nv">
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="order.html">ORDER <span id="nav-count"></span></a>
+            </nav>
+        </div>
+
+        <section class="b" style="display: flex; align-items: center; justify-content: center;">
+            <div class="lp" style="text-align: center;">
+                <!-- Ikon Silang Bulat -->
+                <div style="width: 60px; height: 60px; background-color: #6b2d2d; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: #f5ecea; font-size: 28px; font-weight: bold;">
+                    ✕
+                </div>
+
+                <h2 class="hd" style="font-size: 24px; color: #2A0E0E; margin-bottom: 10px; border-bottom: 1.5px solid #8a5a4a; padding-bottom: 12px; font-family: 'Coda', Georgia, serif;">PEMBAYARAN GAGAL</h2>
+                
+                <p id="failed-message" style="font-size: 14px; color: #5a3533; margin-bottom: 16px; line-height: 1.5;">
+                    Waktu pembayaran habis atau saldo tidak cukup.<br>Pesananmu belum diproses.
+                </p>
+
+                <div style="background: #B9AEAE; padding: 12px 16px; border-radius: 12px; margin-bottom: 18px; text-align: left; font-size: 13.5px; color: #2A0E0E;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span>No. pesanan</span>
+                        <b style="font-family: monospace;">#CF-0001</b>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span>Total</span>
+                        <b id="failed-total">Rp 214.200</b>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>Metode</span>
+                        <b id="failed-method">QRIS</b>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Kapsul (Pill Buttons) -->
+                <button class="btn action-wide" id="retry-payment" type="button" style="margin-bottom: 10px; background: #4d3835; color: #F5ECEA; border-radius: 50px;">Coba Bayar Lagi</button>
+                <button class="btn bo action-wide" id="back-to-order" type="button" style="border: 1px solid #8a5a4a; color: #2A0E0E; background: #B9AEAE; border-radius: 50px;">Kembali ke Order</button>
+            </div>
+        </section>
+
+        <div class="f">
+            <div class="footer-grid">
+                <div>
+                    <b style="font:700 22px Georgia,serif">COFINTZ—</b><br>
+                    Teman akrab para pejuang<br>
+                    submit di jam 23.59.
+                </div>
+                <div>
+                    Jam Operasional:<br>
+                    Senin – Jumat: 08.00 – 23.00 WIB<br>
+                    Sabtu – Minggu: 10.00 – 02.00 WIB
+                </div>
+                <div>
+                    Lokasi: Jl. Ngopi Bareng No. 23, Jakarta<br>
+                    Instagram: @cofintz.official<br>
+                    WhatsApp: 0812-3456-7890
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:16px">© 2026 COFINTZ. All rights reserved.</div>
+        </div>
+    </main>
+
+    <script src="products.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const savedOrder = JSON.parse(sessionStorage.getItem('cofintzOrder'));
+            if (savedOrder) {
+                if (savedOrder.total) {
+                    document.getElementById('failed-total').textContent = 'Rp ' + savedOrder.total.toLocaleString('id-ID');
+                }
+                if (savedOrder.payment) {
+                    document.getElementById('failed-method').textContent = savedOrder.payment;
+                }
+            }
+
+            // Tombol Coba Bayar Lagi -> Kembali ke halaman pembayaran sesuai metode
+            document.getElementById('retry-payment').addEventListener('click', function() {
+                if (savedOrder && savedOrder.payment === 'CASH') {
+                    window.location.href = 'cash.html';
+                } else {
+                    window.location.href = 'payment.html';
+                }
+            });
+
+            // Tombol Kembali ke Order -> Langsung diarahkan ke halaman order.html
+            document.getElementById('back-to-order').addEventListener('click', function() {
+                window.location.href = 'order.html';
+            });
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

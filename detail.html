@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk | COFINTZ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="p">
+    
+    <header class="h">
+      <a class="lg" href="index.html">COFINTZ</a>
+      <nav class="nv">
+        <a href="index.html">HOME</a>
+        <a href="menu.html">MENU</a>
+        <a href="review.html">REVIEW</a>
+        <a href="order.html">ORDER <span id="nav-count"></span></a>
+      </nav>
+    </header>
+
+    <section class="b">
+      <div id="product-detail" style="max-width:1050px;margin:0 auto;display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap">
+        
+        <!-- Kolom Kiri: Foto Detail Produk Besar -->
+        <div class="ph" style="width:420px;height:420px;flex-shrink:0;border-radius:24px;overflow:hidden;background:#3A1F1F;">
+          <img id="detail-img" src="" alt="Foto detail produk" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null; this.src='img/americano.jpg';">
+        </div>
+
+        <!-- Kolom Kanan: Informasi & Aksi -->
+        <div style="flex:1;min-width:300px">
+          <h1 id="detail-name" style="margin:0 0 16px;font-family:Georgia,serif;font-size:40px;font-weight:700">Croissant Berries</h1>
+          
+          <!-- Pilihan Gula / Level Gula -->
+          <div id="sugar-section" style="margin-bottom:16px">
+            <div style="font-size:15px;color:#DDB9A8;margin-bottom:8px;font-weight:600">Pilihan Gula:</div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap">
+              <button type="button" class="choice sugar-btn" data-sugar="Less Sugar" style="padding:8px 16px;min-height:38px;font-size:15px;background:#B9AEAE;color:#2A0E0E">Kurang Gula</button>
+              <button type="button" class="choice sugar-btn" data-sugar="Normal Sugar" style="padding:8px 16px;min-height:38px;font-size:15px;background:#583F3F;color:#F3E6DE">Normal</button>
+              <button type="button" class="choice sugar-btn" data-sugar="Plus Sugar" style="padding:8px 16px;min-height:38px;font-size:15px;background:#B9AEAE;color:#2A0E0E">Plus Gula (+Rp2.000)</button>
+            </div>
+          </div>
+
+          <p id="detail-desc" style="font-size:16px;color:#DDB9A8;line-height:1.6;margin-bottom:24px">Renyah dan gurih dengan selai buah beri pilihan.</p>
+
+          <!-- Harga & Kontrol Jumlah -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px">
+            <div id="detail-price" style="font-size:32px;font-weight:700">Rp 40.000</div>
+            
+            <div style="display:flex;align-items:center;gap:14px">
+              <button type="button" class="choice" id="qty-minus" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:50%">−</button>
+              <b id="qty-value" style="font-size:22px">1</b>
+              <button type="button" class="choice" id="qty-plus" style="width:44px;height:44px;padding:0;font-size:20px;border-radius:50%">+</button>
+            </div>
+          </div>
+
+          <!-- Tombol Aksi dengan Style Berbeda -->
+          <div style="display:flex;gap:16px;flex-wrap:wrap">
+            <button class="btn btn-outline-custom" type="button" id="add-cart" style="flex:1;min-height:50px;border-radius:25px">Tambah ke Keranjang</button>
+            <button class="btn btn-primary-custom" type="button" id="buy-now" style="flex:1;min-height:50px;border-radius:25px;background:#DDB9A8;color:#2A0E0E">Langsung Order</button>
+          </div>
+          <div style="margin-top:12px">
+            <a class="btn btn-outline-custom" href="menu.html" style="width:100%;min-height:46px;border-radius:23px;display:inline-flex;align-items:center;justify-content:center;">Kembali ke Menu</a>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer Standar Lebar dan Rapi -->
+    <footer class="f">
+      <div class="footer-grid">
+        <div>
+          <b>COFINTZ—</b><br>
+          Teman akrab para pejuang<br>
+          submit di jam 23.59.
+        </div>
+        <div>
+          <b>Jam Operasional:</b><br>
+          Senin – Jumat: 08.00 – 24.00 WIB<br>
+          Sabtu – Minggu: 10.00 – 02.00 WIB
+        </div>
+        <div>
+          <b>Lokasi:</b> Jl. Ngopi Bareng No. 23, Jakarta<br>
+          Instagram: @cofintz.official<br>
+          WhatsApp: 0812-3456-7890
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:24px;border:1px solid #8a5a4a;border-radius:28px;padding:8px">© 2026 COFINTZ. All rights reserved.</div>
+    </footer>
+
+  </main>
+
+  <script src="products.js"></script>
+  <script>
+    // Ambil data produk dari sessionStorage atau cari langsung dari PRODUCTS jika tersedia
+    let currentProduct = JSON.parse(sessionStorage.getItem('cofintzSelected') || 'null');
+    
+    // Jika data di session kosong tapi PRODUCTS ada, ambil produk pertama sebagai cadangan
+    if (!currentProduct && typeof PRODUCTS !== 'undefined' && PRODUCTS.length > 0) {
+      currentProduct = PRODUCTS[0];
+    }
+    
+    if (!currentProduct) {
+      currentProduct = {
+        name: 'Croissant Berries',
+        price: 40000,
+        desc: 'Renyah dan gurih dengan selai buah beri pilihan.',
+        image: 'croissant.jpg'
+      };
+    }
+
+    // Tampilkan data ke elemen HTML
+    document.getElementById('detail-name').textContent = currentProduct.name;
+    document.getElementById('detail-desc').textContent = currentProduct.desc || 'Deskripsi produk belum tersedia.';
+    document.getElementById('detail-price').textContent = 'Rp ' + currentProduct.price.toLocaleString('id-ID');
+    
+    // PENANGANAN GAMBAR UTAMA DAN CADANGAN OTOMATIS
+    const detailImg = document.getElementById('detail-img');
+    if(detailImg) {
+      // Cek apakah produk punya properti image, jika tidak buat format standar
+      const imgFile = currentProduct.image || currentProduct.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
+      detailImg.src = 'img/' + imgFile;
+      
+      // Jika gagal memuat, coba cari variasi nama file lain yang umum di folder Anda
+      detailImg.onerror = function() {
+        this.onerror = function() {
+          this.src = 'img/americano.jpg'; // Cadangan terakhir jika benar-benar tidak ketemu
+        };
+        this.src = 'img/' + currentProduct.name.toLowerCase().replace(/\s+/g, '') + '.jpg';
+      };
+    }
+
+    // Logika Pilihan Gula Interaktif
+    let selectedSugar = 'Normal Sugar';
+    const basePriceEl = document.getElementById('detail-price');
+    
+    document.querySelectorAll('.sugar-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        document.querySelectorAll('.sugar-btn').forEach(b => {
+          b.style.background = '#B9AEAE';
+          b.style.color = '#2A0E0E';
+        });
+        e.target.style.background = '#583F3F';
+        e.target.style.color = '#F3E6DE';
+        selectedSugar = e.target.dataset.sugar;
+        
+        let finalPrice = currentProduct.price;
+        if(selectedSugar === 'Plus Sugar') finalPrice += 2000;
+        basePriceEl.textContent = 'Rp ' + Math.round(finalPrice).toLocaleString('id-ID');
+      });
+    });
+
+    // Kontrol Kuantitas Plus / Minus di Detail Produk
+    const qtyMinus = document.getElementById('qty-minus');
+    const qtyPlus = document.getElementById('qty-plus');
+    const qtyValue = document.getElementById('qty-value');
+
+    if(qtyMinus && qtyPlus && qtyValue) {
+      qtyMinus.onclick = function() {
+        let currentQty = parseInt(qtyValue.textContent) || 1;
+        currentQty = Math.max(1, currentQty - 1);
+        qtyValue.textContent = currentQty;
+      };
+
+      qtyPlus.onclick = function() {
+        let currentQty = parseInt(qtyValue.textContent) || 1;
+        currentQty += 1;
+        qtyValue.textContent = currentQty;
+      };
+    }
+
+    // Fungsi Render Keranjang Melayang (Floating Cart)
+    function renderCartFloat() {
+      let cart = JSON.parse(localStorage.getItem('cofintzCart')) || [];
+      let totalItems = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
+      let totalPrice = cart.reduce((sum, item) => sum + ((item.price || 0) * (item.qty || 1)), 0);
+      let firstItemName = cart.length > 0 ? `${cart[0].qty}x ${cart[0].name}` : '';
+
+      let floatBar = document.getElementById('globalCartFloat');
+      if (!floatBar && cart.length > 0) {
+        floatBar = document.createElement('div');
+        floatBar.id = 'globalCartFloat';
+        floatBar.className = 'cart-float';
+        document.body.appendChild(floatBar);
+      }
+
+      if (floatBar) {
+        if (cart.length === 0) {
+          floatBar.style.display = 'none';
+        } else {
+          floatBar.style.display = 'flex';
+          floatBar.innerHTML = `
+            <div>
+                <div style="font-weight: 700; font-size: 16px; font-family: 'Coda', Georgia, serif;">Keranjang (${totalItems} item)</div>
+                <div style="font-size: 13px; color: #5A3533;">${firstItemName}</div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 16px;">
+                <span style="font-weight: 700; font-size: 16px;">Rp${totalPrice.toLocaleString('id-ID')}</span>
+                <button type="button" onclick="window.location.href='order.html'">Lihat Order</button>
+            </div>
+          `;
+        }
+      }
+
+      let navCount = document.getElementById('nav-count');
+      if (navCount) {
+        navCount.textContent = totalItems > 0 ? `(${totalItems})` : '';
+      }
+    }
+
+    // Jalankan render cart saat halaman dimuat
+    document.addEventListener("DOMContentLoaded", renderCartFloat);
+
+    // Tombol Tambah ke Keranjang
+    const addCartBtn = document.getElementById('add-cart');
+    if(addCartBtn) {
+      addCartBtn.onclick = function(e) {
+        e.preventDefault();
+        const qv = parseInt(document.getElementById('qty-value').textContent) || 1;
+        const price = currentProduct.price + (selectedSugar === 'Plus Sugar' ? 2000 : 0);
+        const key = currentProduct.name + '|' + selectedSugar;
+        
+        let cart = JSON.parse(localStorage.getItem('cofintzCart') || '[]');
+        const existing = cart.find(x => x.key === key);
+        if(existing) {
+          existing.qty += qv;
+        } else {
+          cart.push({ key, name: currentProduct.name, price, qty: qv, sugar: selectedSugar });
+        }
+        localStorage.setItem('cofintzCart', JSON.stringify(cart));
+        
+        renderCartFloat();
+      };
+    }
+
+    // Tombol Langsung Order
+    const buyNowBtn = document.getElementById('buy-now');
+    if(buyNowBtn) {
+      buyNowBtn.onclick = function(e) {
+        e.preventDefault();
+        const qv = parseInt(document.getElementById('qty-value').textContent) || 1;
+        const price = currentProduct.price + (selectedSugar === 'Plus Sugar' ? 2000 : 0);
+        const key = currentProduct.name + '|' + selectedSugar;
+        
+        let cart = JSON.parse(localStorage.getItem('cofintzCart') || '[]');
+        const existing = cart.find(x => x.key === key);
+        if(existing) {
+          existing.qty += qv;
+        } else {
+          cart.push({ key, name: currentProduct.name, price, qty: qv, sugar: selectedSugar });
+        }
+        localStorage.setItem('cofintzCart', JSON.stringify(cart));
+        
+        window.location.href = 'order.html';
+      };
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesanan | COFINTZ</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Gaya spesifik menyesuaikan referensi */
+        .lp {
+            background: #F4EBE6 !important;
+            color: #2A0E0E !important;
+            border-radius: 36px;
+            padding: 32px 32px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+        .li, select, textarea {
+            background: #E8DCD6 !important;
+            border: none !important;
+            color: #2A0E0E !important;
+            border-radius: 12px !important;
+        }
+        .choice {
+            background: #E8DCD6 !important;
+            color: #2A0E0E !important;
+            border: none !important;
+            border-radius: 50px !important;
+            font-weight: 600;
+        }
+        .choice.active {
+            background: #4D2D2D !important;
+            color: #F5ECEA !important;
+        }
+        /* Tombol bulat untuk tambah & kurang kuantitas */
+        .qty-circle-btn {
+            background: #4D2D2D !important;
+            color: #F5ECEA !important;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        /* Tombol Hapus berbentuk kapsul / oval lonjong */
+        .pill-delete-btn {
+            background: #D5C7C1;
+            color: #2A0E0E;
+            border: 1px solid #8a5a4a;
+            border-radius: 50px;
+            padding: 4px 14px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s, color 0.15s;
+            margin-left: 4px;
+        }
+        .pill-delete-btn:hover {
+            background: #4D2D2D;
+            color: #F5ECEA;
+        }
+        .total-highlight-box {
+            background: #E8DCD6;
+            border-radius: 16px;
+            padding: 12px 18px;
+            margin: 12px 0 18px 0;
+        }
+    </style>
+</head>
+<body>
+    <main class="p">
+        <div class="h">
+            <span class="lg">COFINTZ</span>
+            <nav class="nv">
+                <a href="index.html">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="order.html" class="active">ORDER <span id="nav-count"></span></a>
+            </nav>
+        </div>
+
+        <section class="b" style="display: flex; align-items: center; justify-content: center;">
+            <div class="lp" style="width: 520px; max-width: 100%;">
+                <h2 style="font-size: 26px; color: #2A0E0E; text-align: center; margin-bottom: 20px; border-bottom: 1.5px solid #C5B5AE; padding-bottom: 12px; font-family: 'Coda', Georgia, serif; letter-spacing: 2px;">PESANAN</h2>
+
+                <form id="orderForm">
+                    <div style="display: flex; gap: 16px; margin-bottom: 14px;">
+                        <div style="flex: 2;">
+                            <label for="customerName" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600;">Nama:</label>
+                            <input type="text" id="customerName" class="li" placeholder="Nama kamu" required style="width: 100%; height: 44px; padding: 0 14px;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label for="tableNumber" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600;">Nomor Meja:</label>
+                            <select id="tableNumber" class="li" style="width: 100%; height: 44px; padding: 0 14px; font-family: inherit;">
+                                <option value="5">5</option>
+                                <option value="1">1</option>
+                                <option value="2">2</option>
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                        <button type="button" class="choice active" onclick="setOrderType('Dine in', this)" style="flex:1; height: 44px;">Dine in</button>
+                        <button type="button" class="choice" onclick="setOrderType('Take Away', this)" style="flex:1; height: 44px;">Take Away</button>
+                        <button type="button" class="choice" onclick="setOrderType('Delivery', this)" style="flex:1; height: 44px;">Delivery</button>
+                    </div>
+
+                    <div style="margin-bottom: 16px;">
+                        <label for="orderNotes" style="display: block; margin-bottom: 6px; font-size: 14px; font-weight: 600;">Catatan:</label>
+                        <textarea id="orderNotes" class="form-control" placeholder="Contoh: less sugar" style="height: 60px; resize: none; width: 100%; padding: 10px 14px; border-radius: 12px;"></textarea>
+                    </div>
+
+                    <!-- DAFTAR ITEM PESANAN DENGAN KONTROL LENGKAP -->
+                    <div style="border-top: 1.5px solid #C5B5AE; border-bottom: 1.5px solid #C5B5AE; padding: 16px 0; margin-bottom: 16px;" id="orderItemsSummary">
+                        <!-- Dimuat secara dinamis oleh JavaScript -->
+                    </div>
+
+                    <div style="font-size: 14px; margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #4A3533;">Sub Total</span>
+                            <span id="subTotalText" style="font-weight: 600;">0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #4A3533;">Diskon (5%)</span>
+                            <span id="discountText" style="font-weight: 600;">- 0</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                            <span style="color: #4A3533;">Ongkir (Delivery)</span>
+                            <span id="shippingText" style="font-weight: 600;">0</span>
+                        </div>
+                        
+                        <!-- Kotak Total Khusus -->
+                        <div class="total-highlight-box" style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-size: 18px; font-weight: 700; font-family: 'Coda', Georgia, serif;">Total</span>
+                            <span id="grandTotalText" style="font-size: 18px; font-weight: 700; font-family: 'Coda', Georgia, serif;">0</span>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <span style="font-weight: 600; font-size: 14px;">Metode pembayaran</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="button" class="choice" onclick="setPaymentMethod('CASH', this)" id="btnCash" style="padding: 8px 20px; height: 38px; font-size: 13px;">CASH</button>
+                            <button type="button" class="choice active" onclick="setPaymentMethod('QRIS', this)" id="btnQris" style="padding: 8px 20px; height: 38px; font-size: 13px;">QRIS</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn action-wide" style="background: #4D2D2D; color: #F5ECEA; border-radius: 50px; width: 100%; height: 50px; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                        Pesan Sekarang &gt;
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <div class="f">
+            <div class="footer-grid">
+                <div>
+                    <b style="font:700 22px Georgia,serif">COFINTZ—</b><br>
+                    Teman akrab para pejuang<br>
+                    submit di jam 23.59.
+                </div>
+                <div>
+                    Jam Operasional:<br>
+                    Senin – Jumat: 08.00 – 24.00 WIB<br>
+                    Sabtu – Minggu: 10.00 – 02.00 WIB
+                </div>
+                <div>
+                    Lokasi: Jl. Ngopi Bareng No. 23, Jakarta<br>
+                    Instagram: @cofintz.official<br>
+                    WhatsApp: 0812-3456-7890
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:16px">© 2026 COFINTZ. All rights reserved.</div>
+        </div>
+    </main>
+
+    <script src="products.js"></script>
+    <script>
+        let currentOrderType = 'Dine in';
+        let currentPaymentMethod = 'QRIS';
+        let shippingCost = 0;
+
+        function setOrderType(type, btn) {
+            document.querySelectorAll('.choice').forEach(b => {
+                if(b.textContent === 'Dine in' || b.textContent === 'Take Away' || b.textContent === 'Delivery') {
+                    b.classList.remove('active');
+                }
+            });
+            btn.classList.add('active');
+            currentOrderType = type;
+            shippingCost = (type === 'Delivery') ? 15000 : 0;
+            updateSummary();
+        }
+
+        function setPaymentMethod(method, btn) {
+            document.getElementById('btnCash').classList.remove('active');
+            document.getElementById('btnQris').classList.remove('active');
+            btn.classList.add('active');
+            currentPaymentMethod = method;
+        }
+
+        function updateSummary() {
+            let cart = JSON.parse(localStorage.getItem('cofintzCart')) || [];
+
+            let container = document.getElementById('orderItemsSummary');
+            container.innerHTML = '';
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="text-align:center; font-size:14px; color:#5A3533; padding: 10px 0;">Keranjang masih kosong. <a href="menu.html" style="color:#4D2D2D; font-weight:700;">Pilih menu</a></p>';
+            }
+
+            cart.forEach((item, index) => {
+                let totalItem = (item.price || 0) * (item.qty || 1);
+                subtotal += totalItem;
+                container.innerHTML += `
+                    <div style="margin-bottom: 14px; border-bottom: 1px dashed #C5B5AE; padding-bottom: 10px;">
+                        <div style="font-weight: 700; font-size: 15px; margin-bottom: 6px; font-family: 'Coda', Georgia, serif;">${item.name} ${item.sugar ? '('+item.sugar+')' : ''}</div>
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <button type="button" class="qty-circle-btn" onclick="changeQty(${index}, -1)">−</button>
+                                <span style="font-weight: 700; font-size: 16px; min-width: 20px; text-align: center;">${item.qty}</span>
+                                <button type="button" class="qty-circle-btn" onclick="changeQty(${index}, 1)">+</button>
+                                
+                                <!-- Tombol Hapus Bentuk Kapsul Oval -->
+                                <button type="button" class="pill-delete-btn" onclick="removeItem(${index})">Hapus</button>
+                            </div>
+                            <span style="font-weight: 700; font-size: 16px;">${totalItem.toLocaleString('id-ID')}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            let discount = subtotal * 0.05;
+            let grandTotal = subtotal - discount + shippingCost;
+
+            document.getElementById('subTotalText').textContent = subtotal.toLocaleString('id-ID');
+            document.getElementById('discountText').textContent = '- ' + discount.toLocaleString('id-ID');
+            document.getElementById('shippingText').textContent = shippingCost.toLocaleString('id-ID');
+            document.getElementById('grandTotalText').textContent = grandTotal.toLocaleString('id-ID');
+
+            window.calculatedGrandTotal = grandTotal;
+
+            // Sembunyikan floating cart secara otomatis jika berada di halaman order.html
+            let floatBar = document.getElementById('globalCartFloat');
+            if (floatBar) floatBar.style.display = 'none';
+
+            let totalItemsCount = cart.reduce((sum, item) => sum + (item.qty || 0), 0);
+            let navCount = document.getElementById('nav-count');
+            if (navCount) {
+                navCount.textContent = totalItemsCount > 0 ? `(${totalItemsCount})` : '';
+            }
+        }
+
+        function changeQty(index, delta) {
+            let cart = JSON.parse(localStorage.getItem('cofintzCart')) || [];
+            if (cart[index]) {
+                cart[index].qty += delta;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+                localStorage.setItem('cofintzCart', JSON.stringify(cart));
+                updateSummary();
+            }
+        }
+
+        function removeItem(index) {
+            let cart = JSON.parse(localStorage.getItem('cofintzCart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cofintzCart', JSON.stringify(cart));
+            updateSummary();
+        }
+
+        document.addEventListener("DOMContentLoaded", updateSummary);
+
+        document.getElementById('orderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            let cart = JSON.parse(localStorage.getItem('cofintzCart')) || [];
+            if (cart.length === 0) {
+                alert('Keranjang pesanan masih kosong. Silakan pilih menu terlebih dahulu.');
+                return;
+            }
+
+            const orderData = {
+                name: document.getElementById('customerName').value,
+                table: document.getElementById('tableNumber').value,
+                type: currentOrderType,
+                notes: document.getElementById('orderNotes').value,
+                payment: currentPaymentMethod,
+                total: window.calculatedGrandTotal || 0,
+                started: Date.now()
+            };
+            sessionStorage.setItem('cofintzOrder', JSON.stringify(orderData));
+
+            if (currentPaymentMethod === 'CASH') {
+                window.location.href = 'cash.html';
+            } else {
+                window.location.href = 'wallet.html';
+            }
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

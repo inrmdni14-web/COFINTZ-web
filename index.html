@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COFINTZ - Kafe & Deadline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="p">
+        <!-- Header / Navigasi -->
+        <div class="h">
+            <span class="lg">COFINTZ</span>
+            <nav class="nv">
+                <a href="index.html" class="active">HOME</a>
+                <a href="menu.html">MENU</a>
+                <a href="order.html">ORDER <span id="nav-count"></span></a>
+            </nav>
+        </div>
+
+        <!-- Bagian Hero / Banner Utama -->
+        <section class="b" style="padding-top: 30px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 40px; flex-wrap: wrap; margin-bottom: 60px;">
+                <div style="flex: 1; min-width: 280px;">
+                    <h1 style="font-family: 'Coda', Georgia, serif; font-size: 48px; font-weight: 700; line-height: 1.1; margin-bottom: 20px; color: #DDB9A8;">
+                        KAFEIN +<br>DEADLINE
+                    </h1>
+                    <p style="font-size: 16px; line-height: 1.6; color: #F3E6DE; margin-bottom: 24px;">
+                        Teman akrab para pejuang submit di jam 23.59. Jangan lupa mampir di COFINTZ.
+                    </p>
+                    <a href="menu.html" class="btn" style="text-decoration: none;">Yuk kepoin →</a>
+                </div>
+                <div style="flex: 1; min-width: 280px; background: #3A1F1F; border: 1px solid #8a5a4a; border-radius: 20px; height: 240px; display: flex; align-items: center; justify-content: center; text-align: center; color: #DDB9A8; font-size: 14px; overflow: hidden;">
+                    <img src="img/home.png" alt="Mesin espresso & uap kopi" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.style.padding='20px'; this.parentElement.textContent='Foto hero: mesin espresso & uap kopi';">
+                </div>
+            </div>
+
+            <!-- Bagian Menu Unggulan -->
+            <h2 class="hd" style="margin-bottom: 30px;">MENU</h2>
+            <div class="r" style="justify-content:center; margin-bottom: 32px; gap: 10px;">
+                <a class="ch" href="menu.html">Coffee</a>
+                <a class="chd" href="noncoffee.html">Non Coffee</a>
+                <a class="chd" href="dessert.html">Dessert</a>
+            </div>
+
+            <!-- Grid Produk Ringkas di Beranda -->
+<div class="grid-menu" id="home-menu-preview">
+    <div class="c">
+        <div class="ph" style="height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px;">
+            <img src="img/americano.jpg" alt="Americano" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto Americano';">
+        </div>
+        <div class="mn">AMERICANO</div>
+        <div class="md" style="margin: 4px 0 10px;">Jagonya bikin melek</div>
+        <div style="font-weight: 700; color: #DDB9A8;">Rp 40.000</div>
+    </div>
+    <div class="c">
+        <div class="ph" style="height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px;">
+            <img src="img/ice americano.jpg" alt="Iced Americano" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto Iced Americano';">
+        </div>
+        <div class="mn">ICED AMERICANO</div>
+        <div class="md" style="margin: 4px 0 10px;">Segar tapi nendang</div>
+        <div style="font-weight: 700; color: #DDB9A8;">Rp 42.000</div>
+    </div>
+    <div class="c">
+        <div class="ph" style="height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px;">
+            <img src="img/ekspreso.jpg" alt="Espresso" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto Espresso';">
+        </div>
+        <div class="mn">ESPRESSO</div>
+        <div class="md" style="margin: 4px 0 10px;">Sekali teguk</div>
+        <div style="font-weight: 700; color: #DDB9A8;">Rp 36.000</div>
+    </div>
+    <div class="c">
+        <div class="ph" style="height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px;">
+            <img src="img/ice latte.jpg" alt="Ice Latte" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto Ice Latte';">
+        </div>
+        <div class="mn">ICE LATTE</div>
+        <div class="md" style="margin: 4px 0 10px;">Jagonya bikin melek</div>
+        <div style="font-weight: 700; color: #DDB9A8;">Rp 40.000</div>
+    </div>
+    <div class="c">
+        <div class="ph" style="height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px;">
+            <img src="img/ice mocca.jpg" alt="Ice Mocca" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto Ice Mocca';">
+        </div>
+        <div class="mn">ICE MOCCA</div>
+        <div class="md" style="margin: 4px 0 10px;">Segar tapi nendang</div>
+        <div style="font-weight: 700; color: #DDB9A8;">Rp 42.000</div>
+    </div>
+    <div class="c">
+        <div class="ph" style="height: 180px; margin-bottom: 14px; overflow: hidden; border-radius: 12px;">
+            <img src="img/capucino.jpg" alt="Capucino" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto Capucino';">
+        </div>
+        <div class="mn">CAPUCINO</div>
+        <div class="md" style="margin: 4px 0 10px;">Sekali teguk</div>
+        <div style="font-weight: 700; color: #DDB9A8;">Rp 36.000</div>
+    </div>
+</div>
+
+            <!-- Bagian REAVIEW (Zig-Zag) -->
+<h2 class="review-section-title">REAVIEW</h2>
+<div class="review-list">
+    <!-- Review 1: Agung -->
+    <div class="review-card">
+        <div class="review-img-box" style="overflow: hidden; border-radius: 12px; padding: 0;">
+            <img src="img/agung.jpeg" alt="Agung" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto pelanggan';">
+        </div>
+        <div class="review-content">
+            <div class="review-name">AGUNG AND THE GENG</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">Tempat bagus, pelayanan baik, makanan dan minuman enak cocok untuk kumpul bersama.</div>
+        </div>
+    </div>
+
+    <!-- Review 2: Zyren -->
+    <div class="review-card">
+        <div class="review-img-box" style="overflow: hidden; border-radius: 12px; padding: 0;">
+            <img src="img/zyren.jpeg" alt="Zyren" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto pelanggan';">
+        </div>
+        <div class="review-content">
+            <div class="review-name">ZYREN AND ZYRA</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">Tempat bagus dan tempat nyaman untuk nugas selama 13 JAM. Makasih.</div>
+        </div>
+    </div>
+
+    <!-- Review 3: Zyra -->
+    <div class="review-card">
+        <div class="review-img-box" style="overflow: hidden; border-radius: 12px; padding: 0;">
+            <img src="img/zyra.jpeg" alt="Zyra" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto pelanggan';">
+        </div>
+        <div class="review-content">
+            <div class="review-name">ZYREN AND ZYRA</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">FREE wifi jadi bisa nugas sepuasnya, makasih ini udah ke sekian kalinya kesini. pelayanan baik, saya kasi bintang sempurna, josjis.</div>
+        </div>
+    </div>
+
+    <!-- Review 4: Zyzy -->
+    <div class="review-card">
+        <div class="review-img-box" style="overflow: hidden; border-radius: 12px; padding: 0;">
+            <img src="img/zyzy.jpeg" alt="Zyzy" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'; this.parentElement.textContent='Foto pelanggan';">
+        </div>
+        <div class="review-content">
+            <div class="review-name">ZYREN AND ZYRA</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">FREE wifi jadi bisa nugas sepuasnya, makasih ini udah ke sekian kalinya kesini. pelayanan baik, saya kasi bintang sempurna, josjis.</div>
+        </div>
+    </div>
+</div>
+```[cite: 8]
+
+Cukup salin dan tempel kode di atas ke file **`index.html`** Anda, maka foto-foto pelanggan akan tampil secara otomatis di dalam kotak ulasan dengan rapi!
+
+        <!-- Footer -->
+        <div class="f">
+            <div class="footer-grid">
+                <div>
+                    <b style="font:700 22px Georgia,serif">COFINTZ—</b><br>
+                    Teman akrab para pejuang<br>
+                    submit di jam 23.59.
+                </div>
+                <div>
+                    Jam Operasional:<br>
+                    Senin – Jumat: 08.00 – 23.00 WIB<br>
+                    Sabtu – Minggu: 10.00 – 02.00 WIB
+                </div>
+                <div>
+                    Lokasi: Jl. Ngopi Bareng No. 23, Jakarta<br>
+                    Instagram: @cofintz.official<br>
+                    WhatsApp: 0812-3456-7890
+                </div>
+            </div>
+            <div style="text-align:center;margin-top:16px">© 2026 COFINTZ. All rights reserved.</div>
+        </div>
+    </main>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
