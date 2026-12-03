@@ -22,16 +22,13 @@
     <section class="b">
       <div id="product-detail" style="max-width:1050px;margin:0 auto;display:flex;gap:48px;align-items:flex-start;flex-wrap:wrap">
         
-        <!-- Kolom Kiri: Foto Detail Produk Besar -->
         <div class="ph" style="width:420px;height:420px;flex-shrink:0;border-radius:24px;overflow:hidden;background:#3A1F1F;">
           <img id="detail-img" src="" alt="Foto detail produk" style="width:100%;height:100%;object-fit:cover;" onerror="this.onerror=null; this.src='img/americano.jpg';">
         </div>
 
-        <!-- Kolom Kanan: Informasi & Aksi -->
         <div style="flex:1;min-width:300px">
           <h1 id="detail-name" style="margin:0 0 16px;font-family:Georgia,serif;font-size:40px;font-weight:700">Croissant Berries</h1>
           
-          <!-- Pilihan Gula / Level Gula -->
           <div id="sugar-section" style="margin-bottom:16px">
             <div style="font-size:15px;color:#DDB9A8;margin-bottom:8px;font-weight:600">Pilihan Gula:</div>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
@@ -43,7 +40,6 @@
 
           <p id="detail-desc" style="font-size:16px;color:#DDB9A8;line-height:1.6;margin-bottom:24px">Renyah dan gurih dengan selai buah beri pilihan.</p>
 
-          <!-- Harga & Kontrol Jumlah -->
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:16px">
             <div id="detail-price" style="font-size:32px;font-weight:700">Rp 40.000</div>
             
@@ -54,7 +50,6 @@
             </div>
           </div>
 
-          <!-- Tombol Aksi dengan Style Berbeda -->
           <div style="display:flex;gap:16px;flex-wrap:wrap">
             <button class="btn btn-outline-custom" type="button" id="add-cart" style="flex:1;min-height:50px;border-radius:25px">Tambah ke Keranjang</button>
             <button class="btn btn-primary-custom" type="button" id="buy-now" style="flex:1;min-height:50px;border-radius:25px;background:#DDB9A8;color:#2A0E0E">Langsung Order</button>
@@ -68,7 +63,6 @@
       </div>
     </section>
 
-    <!-- Footer Standar Lebar dan Rapi -->
     <footer class="f">
       <div class="footer-grid">
         <div>
@@ -94,10 +88,8 @@
 
   <script src="products.js"></script>
   <script>
-    // Ambil data produk dari sessionStorage atau cari langsung dari PRODUCTS jika tersedia
     let currentProduct = JSON.parse(sessionStorage.getItem('cofintzSelected') || 'null');
     
-    // Jika data di session kosong tapi PRODUCTS ada, ambil produk pertama sebagai cadangan
     if (!currentProduct && typeof PRODUCTS !== 'undefined' && PRODUCTS.length > 0) {
       currentProduct = PRODUCTS[0];
     }
@@ -111,19 +103,16 @@
       };
     }
 
-    // Tampilkan data ke elemen HTML
     document.getElementById('detail-name').textContent = currentProduct.name;
     document.getElementById('detail-desc').textContent = currentProduct.desc || 'Deskripsi produk belum tersedia.';
     document.getElementById('detail-price').textContent = 'Rp ' + currentProduct.price.toLocaleString('id-ID');
     
-    // PENANGANAN GAMBAR UTAMA DAN CADANGAN OTOMATIS
     const detailImg = document.getElementById('detail-img');
     if(detailImg) {
       // Cek apakah produk punya properti image, jika tidak buat format standar
       const imgFile = currentProduct.image || currentProduct.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
       detailImg.src = 'img/' + imgFile;
       
-      // Jika gagal memuat, coba cari variasi nama file lain yang umum di folder Anda
       detailImg.onerror = function() {
         this.onerror = function() {
           this.src = 'img/americano.jpg'; // Cadangan terakhir jika benar-benar tidak ketemu
@@ -132,7 +121,6 @@
       };
     }
 
-    // Logika Pilihan Gula Interaktif
     let selectedSugar = 'Normal Sugar';
     const basePriceEl = document.getElementById('detail-price');
     
@@ -152,7 +140,6 @@
       });
     });
 
-    // Kontrol Kuantitas Plus / Minus di Detail Produk
     const qtyMinus = document.getElementById('qty-minus');
     const qtyPlus = document.getElementById('qty-plus');
     const qtyValue = document.getElementById('qty-value');
@@ -210,10 +197,8 @@
       }
     }
 
-    // Jalankan render cart saat halaman dimuat
     document.addEventListener("DOMContentLoaded", renderCartFloat);
 
-    // Tombol Tambah ke Keranjang
     const addCartBtn = document.getElementById('add-cart');
     if(addCartBtn) {
       addCartBtn.onclick = function(e) {
@@ -235,7 +220,6 @@
       };
     }
 
-    // Tombol Langsung Order
     const buyNowBtn = document.getElementById('buy-now');
     if(buyNowBtn) {
       buyNowBtn.onclick = function(e) {

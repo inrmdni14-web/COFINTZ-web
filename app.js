@@ -32,7 +32,6 @@ function imageName(name){
   return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.jpg';
 }
 
-// Template kartu produk horizontal konsisten (foto kiri, teks kanan)
 function productCard(p){
   const imgFileName = p.image || imageName(p.name);
   return `

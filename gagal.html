@@ -45,7 +45,6 @@
                     </div>
                 </div>
 
-                <!-- Tombol Aksi Kapsul (Pill Buttons) -->
                 <button class="btn action-wide" id="retry-payment" type="button" style="margin-bottom: 10px; background: #4d3835; color: #F5ECEA; border-radius: 50px;">Coba Bayar Lagi</button>
                 <button class="btn bo action-wide" id="back-to-order" type="button" style="border: 1px solid #8a5a4a; color: #2A0E0E; background: #B9AEAE; border-radius: 50px;">Kembali ke Order</button>
             </div>
@@ -86,7 +85,6 @@
                 }
             }
 
-            // Tombol Coba Bayar Lagi -> Kembali ke halaman pembayaran sesuai metode
             document.getElementById('retry-payment').addEventListener('click', function() {
                 if (savedOrder && savedOrder.payment === 'CASH') {
                     window.location.href = 'cash.html';
@@ -95,7 +93,6 @@
                 }
             });
 
-            // Tombol Kembali ke Order -> Langsung diarahkan ke halaman order.html
             document.getElementById('back-to-order').addEventListener('click', function() {
                 window.location.href = 'order.html';
             });

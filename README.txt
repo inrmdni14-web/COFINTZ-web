@@ -37,5 +37,3 @@ ATURAN FITUR
 - QRIS simulasi: timer 30 detik, password apa pun diterima selama diisi dan dikonfirmasi sebelum waktu habis.
 - Cash: pilih sudah bayar untuk berhasil; belum akan menuju halaman gagal dengan opsi lanjut bayar atau batalkan order.
 - Ini simulasi front-end, bukan sistem transaksi atau QRIS sungguhan.
-
-https://www.figma.com/design/nlezpG9GLyRHg8YASEECom/COFINTZ?node-id=161-146&t=J3JhPb4yP31EFrfU-1
